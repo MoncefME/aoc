@@ -31,7 +31,7 @@ int main()
         vp.push_back({mm.second, mm.first});
     }
 
-    sort(vp.rbegin(), vp.rend());
+    sort(vp.begin(), vp.end());
 
     long long ans = vp[0].second * vp[1].second * vp[2].second;
 

@@ -2,10 +2,6 @@
 #include <vector>
 #include <algorithm>
 #include <string>
-#include <map>
-#include <set>
-#include <queue>
-#include <stack>
 
 using namespace std;
 
@@ -29,28 +25,41 @@ int main()
         g.push_back(t);
     }
 
-    int mx = g[0].size();
+    int c = s.length();
 
     int ans = 0;
 
-    for (int k = 2; k <= mx; k++)
+    for (int k = 1; k < c; k++)
     {
-        for (int i = 0; i < mx; i++)
+        for (int vy = 0; vy < k; vy++)
         {
-            if (i + k - 1 >= mx)
-                continue;
 
-            for (int j = 0; j < mx; j++)
+            int vx = k - vy;
+
+            for (int i = 0; i < c; i++)
             {
-                if (j + k - 1 >= mx)
+                if (i + vy >= c || i + vx >= c || i + vx + vy >= c)
                     continue;
 
-                if (g[i][j] && g[i][j + k - 1] && g[i + k - 1][j] && g[i + k - 1][j + k - 1])
-                    ans++;
+                for (int j = 0; j < c; j++)
+                {
+                    if (j + vx >= c || j - vy < 0 || j + k - 2 * vy >= c || j + k - 2 * vy < 0)
+                        continue;
+
+                    if (g[i][j] &&
+                        g[i + vy][j + vx] &&
+                        g[i + vx][j - vy] &&
+                        g[i + vx + vy][j + vx - vy])
+                    {
+
+                        ans++;
+                    }
+                }
             }
         }
     }
 
     cout << ans << "\n";
+
     return 0;
 }

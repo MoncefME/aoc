@@ -1,50 +1,50 @@
-# Compiled files
+# ==========================================
+# Compiled Binaries & Executables
+# ==========================================
+# Ignore the default compiler output files
+a.out
+*.exe
 *.o
 *.obj
-*.a
-*.lib
-*.so
-*.dll
-*.dylib
-*.exe
 *.out
 
-# Build directories
-build/
-cmake-build-*/
-bin/
-obj/
-Debug/
-Release/
+# Ignore custom compiled binary files without extensions (common on Mac/Linux)
+# (If you name your compiled outputs after the source file, e.g., g++ main.cpp -o main)
+*
+!*/
+!*.cpp
+!*.h
+!*.hpp
+!*.gitignore
+!*.md
 
-# CMake
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-compile_commands.json
-Makefile
+# ==========================================
+# Competitive Programming Local Testing Files
+# ==========================================
+# Ignore local input/output text files so your solutions stay clean
+input.txt
+output.txt
+error.txt
+*.in
+*.out
+*.ans
 
-# IDEs and editors
+# ==========================================
+# IDE & Editor Specific Files
+# ==========================================
+# VS Code configuration folders (contains local compiler paths unique to your Mac)
 .vscode/
-.idea/
-*.swp
-*.swo
+.history/
+*.code-workspace
+
+# Competitive Programming Extensions (e.g., CPH - Competitive Programming Helper)
+.cph/
+
+# ==========================================
+# Operating System Garbage
+# ==========================================
 .DS_Store
+Thumbs.db
 
-# Visual Studio
-.vs/
-*.sln
-*.vcxproj
-*.vcxproj.user
-*.vcxproj.filters
-
-# Debugging
-*.dSYM/
-core
-core.*
-
-# Temporary files
-*.tmp
-*.log
 
 *.txt

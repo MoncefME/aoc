@@ -18,45 +18,47 @@ int main()
 
     int ans = 0, j;
 
+    string s_concat = "";
+
     while (cin >> s)
+        s_concat += s;
+
+    int len = s_concat.length();
+
+    for (int b_size = 1; b_size <= len; b_size++)
     {
-        int len = s.length();
+        string block = s_concat.substr(0, b_size);
+        string r_block = "";
 
-        for (int b_size = 1; b_size <= len; b_size++)
+        for (int i = 0; i < block.length(); i++)
         {
-            string block = s.substr(0, b_size);
-            string r_block = "";
-
-            for (int i = 0; i < block.length(); i++)
+            if (block[i] == '?')
             {
-                if (block[i] == '?')
-                {
-                    j = i + b_size;
-                    while (j < s.length() && s[j] == '?')
-                        j += b_size;
+                j = i + b_size;
+                while (j < len && s_concat[j] == '?')
+                    j += b_size;
 
-                    if (j < s.length())
-                        block[i] = s[j];
-                }
+                if (j < len)
+                    block[i] = s_concat[j];
             }
+        }
 
-            while (r_block.length() < s.length())
-                r_block += block;
+        while (r_block.length() < len)
+            r_block += block;
 
-            r_block = r_block.substr(0, s.length());
+        r_block = r_block.substr(0, len);
 
-            bool ok = true;
+        bool ok = true;
 
-            for (int i = 0; i < s.length(); i++)
-            {
-                ok &= (s[i] == '?' || r_block[i] == '?' || r_block[i] == s[i]);
-            }
+        for (int i = 0; i < s_concat.length(); i++)
+        {
+            ok &= (s_concat[i] == '?' || r_block[i] == '?' || r_block[i] == s_concat[i]);
+        }
 
-            if (ok)
-            {
-                ans += b_size;
-                break;
-            }
+        if (ok)
+        {
+            ans += b_size;
+            break;
         }
     }
 

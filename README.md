@@ -4,4 +4,4 @@ My attempts to solve AoC challenges , to have fun and practice DSA skills, mainl
 
 | Year |  Solved  |
 | :--- | :------: |
-| 2026 | 14/24 ⭐️ |
+| 2026 | 15/24 ⭐️ |
